@@ -25,7 +25,4 @@ def callback_query(call):
         bot.send_message(call.message.chat.id, "https://your-ngrok-link.ngrok-free.app/ig")
     elif call.data == "link_tt":
         bot.send_message(call.message.chat.id, "https://your-ngrok-link.ngrok-free.app/tt")
-
-if __name__ == "__main__":
-    print("Bot is running...")
-    bot.infinity_polling()
+ 
