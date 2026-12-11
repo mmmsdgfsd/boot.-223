@@ -1,0 +1,31 @@
+import telebot
+from telebot import types
+
+BOT_TOKEN = "9069021224:AAGbwhrn9WkeyXe9t5-2JBE07gJBhYb42fc"
+CHAT_ID = "8476561206"
+
+bot = telebot.TeleBot(BOT_TOKEN)
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    if str(message.chat.id) != CHAT_ID:
+        bot.reply_to(message, "Unauthorized")
+        return
+    
+    markup = types.InlineKeyboardMarkup()
+    btn1 = types.InlineKeyboardButton("🎯 Get Instagram Link", callback_data="link_ig")
+    btn2 = types.InlineKeyboardButton("🎯 Get TikTok Link", callback_data="link_tt")
+    markup.add(btn1, btn2)
+    
+    bot.send_message(message.chat.id, "🎣 <b>Phishing Bot Control Panel</b>\n\nSelect an option:", reply_markup=markup, parse_mode='HTML')
+
+@bot.callback_query_handler(func=lambda call: True)
+def callback_query(call):
+    if call.data == "link_ig":
+        bot.send_message(call.message.chat.id, "https://your-ngrok-link.ngrok-free.app/ig")
+    elif call.data == "link_tt":
+        bot.send_message(call.message.chat.id, "https://your-ngrok-link.ngrok-free.app/tt")
+
+if __name__ == "__main__":
+    print("Bot is running...")
+    bot.infinity_polling()
